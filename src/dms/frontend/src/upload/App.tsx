@@ -15,8 +15,10 @@ interface Meta {
   [key: string]: unknown;
 }
 
-// Files larger than this threshold use S3 multipart upload instead of a single PUT.
-const MULTIPART_THRESHOLD = 100 * 1024 * 1024; // 100 MB
+// Larger parts reduce request overhead; Uppy still adjusts for S3's 10,000-part limit.
+const MULTIPART_PART_SIZE = 256 * 1024 * 1024; // 256 MiB
+// Avoid multipart overhead for files that fit in a single part.
+const MULTIPART_THRESHOLD = MULTIPART_PART_SIZE;
 
 function uploadUrl(path: string) {
   return `/api/v1/datasets/${config.dataset}/${path}`;
@@ -43,6 +45,7 @@ export default function App() {
 
     uppy.use(AwsS3, {
       shouldUseMultipart: file => (file.size ?? 0) > MULTIPART_THRESHOLD,
+      getChunkSize: () => MULTIPART_PART_SIZE,
       // Preserve the filename as the S3 key (no randomization), matching the
       // backend's previous behavior.
       generateObjectKey: file => file.name ?? file.id,
