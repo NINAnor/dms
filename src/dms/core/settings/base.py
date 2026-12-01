@@ -433,9 +433,9 @@ REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": (
         "rest_framework.authentication.SessionAuthentication",
         "rest_framework.authentication.TokenAuthentication",
+        "oauth2_provider.contrib.rest_framework.OAuth2Authentication",
         "rest_framework_simplejwt.authentication.JWTAuthentication",
         "dj_rest_auth.jwt_auth.JWTCookieAuthentication",
-        "oauth2_provider.contrib.rest_framework.OAuth2Authentication",
     ),
     "DEFAULT_FILTER_BACKENDS": ("django_filters.rest_framework.DjangoFilterBackend",),
     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
@@ -462,8 +462,11 @@ if OIDC_RSA_PRIVATE_KEY := env("OIDC_RSA_PRIVATE_KEY", default=""):
     OAUTH2_PROVIDER = {
         "OIDC_ENABLED": True,
         "OIDC_RSA_PRIVATE_KEY": OIDC_RSA_PRIVATE_KEY,
+        "OAUTH2_VALIDATOR_CLASS": "dms.core.oauth_validators.NINADMSOAuth2Validator",
         "SCOPES": {
             "openid": "OpenID Connect scope",
+            "profile": "Basic profile information",
+            "email": "Email address",
         },
     }
     logger.info("OIDC_ENABLED: True")
