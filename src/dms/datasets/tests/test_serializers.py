@@ -1,7 +1,9 @@
 import uuid
 
 import pytest
+from django.test import override_settings
 from django.utils import timezone
+from drf_spectacular.generators import SchemaGenerator
 
 from dms.datasets.api.serializers import ResourceSerializer
 from dms.datasets.models import Dataset, Resource
@@ -21,6 +23,20 @@ def project():
 @pytest.fixture
 def dataset(project):
     return Dataset.objects.create(title="Serializer Dataset", project=project)
+
+
+@override_settings(ALLOWED_HOSTS=["testserver"])
+def test_dataset_create_schema_does_not_require_read_only_fields():
+    schema = SchemaGenerator().get_schema(request=None, public=True)
+    request_ref = schema["paths"]["/api/v1/datasets/"]["post"]["requestBody"][
+        "content"
+    ]["application/json"]["schema"]["$ref"]
+    request_component = request_ref.rsplit("/", maxsplit=1)[-1]
+    required_fields = schema["components"]["schemas"][request_component].get(
+        "required", []
+    )
+
+    assert not {"url", "project", "last_modified_at"}.intersection(required_fields)
 
 
 @pytest.mark.django_db(transaction=True)

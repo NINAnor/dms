@@ -21,13 +21,13 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Login'
+              $ref: '#/components/schemas/LoginRequest'
           application/x-www-form-urlencoded:
             schema:
-              $ref: '#/components/schemas/Login'
+              $ref: '#/components/schemas/LoginRequest'
           multipart/form-data:
             schema:
-              $ref: '#/components/schemas/Login'
+              $ref: '#/components/schemas/LoginRequest'
         required: true
       security:
       - cookieAuth: []
@@ -104,13 +104,13 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PasswordReset'
+              $ref: '#/components/schemas/PasswordResetRequest'
           application/x-www-form-urlencoded:
             schema:
-              $ref: '#/components/schemas/PasswordReset'
+              $ref: '#/components/schemas/PasswordResetRequest'
           multipart/form-data:
             schema:
-              $ref: '#/components/schemas/PasswordReset'
+              $ref: '#/components/schemas/PasswordResetRequest'
         required: true
       security:
       - cookieAuth: []
@@ -142,13 +142,13 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PasswordResetConfirm'
+              $ref: '#/components/schemas/PasswordResetConfirmRequest'
           application/x-www-form-urlencoded:
             schema:
-              $ref: '#/components/schemas/PasswordResetConfirm'
+              $ref: '#/components/schemas/PasswordResetConfirmRequest'
           multipart/form-data:
             schema:
-              $ref: '#/components/schemas/PasswordResetConfirm'
+              $ref: '#/components/schemas/PasswordResetConfirmRequest'
         required: true
       security:
       - cookieAuth: []
@@ -176,13 +176,13 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/TokenRefresh'
+              $ref: '#/components/schemas/TokenRefreshRequest'
           application/x-www-form-urlencoded:
             schema:
-              $ref: '#/components/schemas/TokenRefresh'
+              $ref: '#/components/schemas/TokenRefreshRequest'
           multipart/form-data:
             schema:
-              $ref: '#/components/schemas/TokenRefresh'
+              $ref: '#/components/schemas/TokenRefreshRequest'
         required: true
       responses:
         '200':
@@ -203,21 +203,17 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/TokenVerify'
+              $ref: '#/components/schemas/TokenVerifyRequest'
           application/x-www-form-urlencoded:
             schema:
-              $ref: '#/components/schemas/TokenVerify'
+              $ref: '#/components/schemas/TokenVerifyRequest'
           multipart/form-data:
             schema:
-              $ref: '#/components/schemas/TokenVerify'
+              $ref: '#/components/schemas/TokenVerifyRequest'
         required: true
       responses:
         '200':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/TokenVerify'
-          description: ''
+          description: No response body
   /api/v1/auth/user/:
     get:
       operationId: auth_user_retrieve
@@ -262,13 +258,13 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UserDetails'
+              $ref: '#/components/schemas/UserDetailsRequest'
           application/x-www-form-urlencoded:
             schema:
-              $ref: '#/components/schemas/UserDetails'
+              $ref: '#/components/schemas/UserDetailsRequest'
           multipart/form-data:
             schema:
-              $ref: '#/components/schemas/UserDetails'
+              $ref: '#/components/schemas/UserDetailsRequest'
         required: true
       security:
       - cookieAuth: []
@@ -300,13 +296,13 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PatchedUserDetails'
+              $ref: '#/components/schemas/PatchedUserDetailsRequest'
           application/x-www-form-urlencoded:
             schema:
-              $ref: '#/components/schemas/PatchedUserDetails'
+              $ref: '#/components/schemas/PatchedUserDetailsRequest'
           multipart/form-data:
             schema:
-              $ref: '#/components/schemas/PatchedUserDetails'
+              $ref: '#/components/schemas/PatchedUserDetailsRequest'
       security:
       - cookieAuth: []
       - tokenAuth: []
@@ -397,13 +393,13 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Dataset'
+              $ref: '#/components/schemas/DatasetRequest'
           application/x-www-form-urlencoded:
             schema:
-              $ref: '#/components/schemas/Dataset'
+              $ref: '#/components/schemas/DatasetRequest'
           multipart/form-data:
             schema:
-              $ref: '#/components/schemas/Dataset'
+              $ref: '#/components/schemas/DatasetRequest'
         required: true
       security:
       - cookieAuth: []
@@ -550,13 +546,13 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/DatasetRelationshipCreate'
+              $ref: '#/components/schemas/DatasetRelationshipCreateRequest'
           application/x-www-form-urlencoded:
             schema:
-              $ref: '#/components/schemas/DatasetRelationshipCreate'
+              $ref: '#/components/schemas/DatasetRelationshipCreateRequest'
           multipart/form-data:
             schema:
-              $ref: '#/components/schemas/DatasetRelationshipCreate'
+              $ref: '#/components/schemas/DatasetRelationshipCreateRequest'
         required: true
       security:
       - cookieAuth: []
@@ -651,13 +647,13 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Dataset'
+              $ref: '#/components/schemas/DatasetRequest'
           application/x-www-form-urlencoded:
             schema:
-              $ref: '#/components/schemas/Dataset'
+              $ref: '#/components/schemas/DatasetRequest'
           multipart/form-data:
             schema:
-              $ref: '#/components/schemas/Dataset'
+              $ref: '#/components/schemas/DatasetRequest'
         required: true
       security:
       - cookieAuth: []
@@ -693,13 +689,13 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PatchedDataset'
+              $ref: '#/components/schemas/PatchedDatasetRequest'
           application/x-www-form-urlencoded:
             schema:
-              $ref: '#/components/schemas/PatchedDataset'
+              $ref: '#/components/schemas/PatchedDatasetRequest'
           multipart/form-data:
             schema:
-              $ref: '#/components/schemas/PatchedDataset'
+              $ref: '#/components/schemas/PatchedDatasetRequest'
       security:
       - cookieAuth: []
       - tokenAuth: []
@@ -820,13 +816,13 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Dataset'
+              $ref: '#/components/schemas/DatasetRequest'
           application/x-www-form-urlencoded:
             schema:
-              $ref: '#/components/schemas/Dataset'
+              $ref: '#/components/schemas/DatasetRequest'
           multipart/form-data:
             schema:
-              $ref: '#/components/schemas/Dataset'
+              $ref: '#/components/schemas/DatasetRequest'
         required: true
       security:
       - cookieAuth: []
@@ -863,13 +859,13 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Dataset'
+              $ref: '#/components/schemas/DatasetRequest'
           application/x-www-form-urlencoded:
             schema:
-              $ref: '#/components/schemas/Dataset'
+              $ref: '#/components/schemas/DatasetRequest'
           multipart/form-data:
             schema:
-              $ref: '#/components/schemas/Dataset'
+              $ref: '#/components/schemas/DatasetRequest'
         required: true
       security:
       - cookieAuth: []
@@ -1035,13 +1031,13 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/DMP'
+              $ref: '#/components/schemas/DMPRequest'
           application/x-www-form-urlencoded:
             schema:
-              $ref: '#/components/schemas/DMP'
+              $ref: '#/components/schemas/DMPRequest'
           multipart/form-data:
             schema:
-              $ref: '#/components/schemas/DMP'
+              $ref: '#/components/schemas/DMPRequest'
         required: true
       security:
       - cookieAuth: []
@@ -1071,13 +1067,13 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PatchedDMP'
+              $ref: '#/components/schemas/PatchedDMPRequest'
           application/x-www-form-urlencoded:
             schema:
-              $ref: '#/components/schemas/PatchedDMP'
+              $ref: '#/components/schemas/PatchedDMPRequest'
           multipart/form-data:
             schema:
-              $ref: '#/components/schemas/PatchedDMP'
+              $ref: '#/components/schemas/PatchedDMPRequest'
       security:
       - cookieAuth: []
       - tokenAuth: []
@@ -1180,13 +1176,13 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MapResource'
+              $ref: '#/components/schemas/MapResourceRequest'
           application/x-www-form-urlencoded:
             schema:
-              $ref: '#/components/schemas/MapResource'
+              $ref: '#/components/schemas/MapResourceRequest'
           multipart/form-data:
             schema:
-              $ref: '#/components/schemas/MapResource'
+              $ref: '#/components/schemas/MapResourceRequest'
         required: true
       security:
       - cookieAuth: []
@@ -1254,13 +1250,13 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MapResource'
+              $ref: '#/components/schemas/MapResourceRequest'
           application/x-www-form-urlencoded:
             schema:
-              $ref: '#/components/schemas/MapResource'
+              $ref: '#/components/schemas/MapResourceRequest'
           multipart/form-data:
             schema:
-              $ref: '#/components/schemas/MapResource'
+              $ref: '#/components/schemas/MapResourceRequest'
         required: true
       security:
       - cookieAuth: []
@@ -1296,13 +1292,13 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PatchedMapResource'
+              $ref: '#/components/schemas/PatchedMapResourceRequest'
           application/x-www-form-urlencoded:
             schema:
-              $ref: '#/components/schemas/PatchedMapResource'
+              $ref: '#/components/schemas/PatchedMapResourceRequest'
           multipart/form-data:
             schema:
-              $ref: '#/components/schemas/PatchedMapResource'
+              $ref: '#/components/schemas/PatchedMapResourceRequest'
       security:
       - cookieAuth: []
       - tokenAuth: []
@@ -1431,13 +1427,13 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PartitionedResource'
+              $ref: '#/components/schemas/PartitionedResourceRequest'
           application/x-www-form-urlencoded:
             schema:
-              $ref: '#/components/schemas/PartitionedResource'
+              $ref: '#/components/schemas/PartitionedResourceRequest'
           multipart/form-data:
             schema:
-              $ref: '#/components/schemas/PartitionedResource'
+              $ref: '#/components/schemas/PartitionedResourceRequest'
         required: true
       security:
       - cookieAuth: []
@@ -1505,13 +1501,13 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PartitionedResource'
+              $ref: '#/components/schemas/PartitionedResourceRequest'
           application/x-www-form-urlencoded:
             schema:
-              $ref: '#/components/schemas/PartitionedResource'
+              $ref: '#/components/schemas/PartitionedResourceRequest'
           multipart/form-data:
             schema:
-              $ref: '#/components/schemas/PartitionedResource'
+              $ref: '#/components/schemas/PartitionedResourceRequest'
         required: true
       security:
       - cookieAuth: []
@@ -1547,13 +1543,13 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PatchedPartitionedResource'
+              $ref: '#/components/schemas/PatchedPartitionedResourceRequest'
           application/x-www-form-urlencoded:
             schema:
-              $ref: '#/components/schemas/PatchedPartitionedResource'
+              $ref: '#/components/schemas/PatchedPartitionedResourceRequest'
           multipart/form-data:
             schema:
-              $ref: '#/components/schemas/PatchedPartitionedResource'
+              $ref: '#/components/schemas/PatchedPartitionedResourceRequest'
       security:
       - cookieAuth: []
       - tokenAuth: []
@@ -1737,13 +1733,13 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Project'
+              $ref: '#/components/schemas/ProjectRequest'
           application/x-www-form-urlencoded:
             schema:
-              $ref: '#/components/schemas/Project'
+              $ref: '#/components/schemas/ProjectRequest'
           multipart/form-data:
             schema:
-              $ref: '#/components/schemas/Project'
+              $ref: '#/components/schemas/ProjectRequest'
         required: true
       security:
       - cookieAuth: []
@@ -1773,13 +1769,13 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PatchedProject'
+              $ref: '#/components/schemas/PatchedProjectRequest'
           application/x-www-form-urlencoded:
             schema:
-              $ref: '#/components/schemas/PatchedProject'
+              $ref: '#/components/schemas/PatchedProjectRequest'
           multipart/form-data:
             schema:
-              $ref: '#/components/schemas/PatchedProject'
+              $ref: '#/components/schemas/PatchedProjectRequest'
       security:
       - cookieAuth: []
       - tokenAuth: []
@@ -1882,13 +1878,13 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/RasterResource'
+              $ref: '#/components/schemas/RasterResourceRequest'
           application/x-www-form-urlencoded:
             schema:
-              $ref: '#/components/schemas/RasterResource'
+              $ref: '#/components/schemas/RasterResourceRequest'
           multipart/form-data:
             schema:
-              $ref: '#/components/schemas/RasterResource'
+              $ref: '#/components/schemas/RasterResourceRequest'
         required: true
       security:
       - cookieAuth: []
@@ -1956,13 +1952,13 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/RasterResource'
+              $ref: '#/components/schemas/RasterResourceRequest'
           application/x-www-form-urlencoded:
             schema:
-              $ref: '#/components/schemas/RasterResource'
+              $ref: '#/components/schemas/RasterResourceRequest'
           multipart/form-data:
             schema:
-              $ref: '#/components/schemas/RasterResource'
+              $ref: '#/components/schemas/RasterResourceRequest'
         required: true
       security:
       - cookieAuth: []
@@ -1998,13 +1994,13 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PatchedRasterResource'
+              $ref: '#/components/schemas/PatchedRasterResourceRequest'
           application/x-www-form-urlencoded:
             schema:
-              $ref: '#/components/schemas/PatchedRasterResource'
+              $ref: '#/components/schemas/PatchedRasterResourceRequest'
           multipart/form-data:
             schema:
-              $ref: '#/components/schemas/PatchedRasterResource'
+              $ref: '#/components/schemas/PatchedRasterResourceRequest'
       security:
       - cookieAuth: []
       - tokenAuth: []
@@ -2141,13 +2137,13 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Resource'
+              $ref: '#/components/schemas/ResourceRequest'
           application/x-www-form-urlencoded:
             schema:
-              $ref: '#/components/schemas/Resource'
+              $ref: '#/components/schemas/ResourceRequest'
           multipart/form-data:
             schema:
-              $ref: '#/components/schemas/Resource'
+              $ref: '#/components/schemas/ResourceRequest'
         required: true
       security:
       - cookieAuth: []
@@ -2215,13 +2211,13 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Resource'
+              $ref: '#/components/schemas/ResourceRequest'
           application/x-www-form-urlencoded:
             schema:
-              $ref: '#/components/schemas/Resource'
+              $ref: '#/components/schemas/ResourceRequest'
           multipart/form-data:
             schema:
-              $ref: '#/components/schemas/Resource'
+              $ref: '#/components/schemas/ResourceRequest'
         required: true
       security:
       - cookieAuth: []
@@ -2257,13 +2253,13 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PatchedResource'
+              $ref: '#/components/schemas/PatchedResourceRequest'
           application/x-www-form-urlencoded:
             schema:
-              $ref: '#/components/schemas/PatchedResource'
+              $ref: '#/components/schemas/PatchedResourceRequest'
           multipart/form-data:
             schema:
-              $ref: '#/components/schemas/PatchedResource'
+              $ref: '#/components/schemas/PatchedResourceRequest'
       security:
       - cookieAuth: []
       - tokenAuth: []
@@ -2424,13 +2420,13 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/TabularResource'
+              $ref: '#/components/schemas/TabularResourceRequest'
           application/x-www-form-urlencoded:
             schema:
-              $ref: '#/components/schemas/TabularResource'
+              $ref: '#/components/schemas/TabularResourceRequest'
           multipart/form-data:
             schema:
-              $ref: '#/components/schemas/TabularResource'
+              $ref: '#/components/schemas/TabularResourceRequest'
         required: true
       security:
       - cookieAuth: []
@@ -2498,13 +2494,13 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/TabularResource'
+              $ref: '#/components/schemas/TabularResourceRequest'
           application/x-www-form-urlencoded:
             schema:
-              $ref: '#/components/schemas/TabularResource'
+              $ref: '#/components/schemas/TabularResourceRequest'
           multipart/form-data:
             schema:
-              $ref: '#/components/schemas/TabularResource'
+              $ref: '#/components/schemas/TabularResourceRequest'
         required: true
       security:
       - cookieAuth: []
@@ -2540,13 +2536,13 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PatchedTabularResource'
+              $ref: '#/components/schemas/PatchedTabularResourceRequest'
           application/x-www-form-urlencoded:
             schema:
-              $ref: '#/components/schemas/PatchedTabularResource'
+              $ref: '#/components/schemas/PatchedTabularResourceRequest'
           multipart/form-data:
             schema:
-              $ref: '#/components/schemas/PatchedTabularResource'
+              $ref: '#/components/schemas/PatchedTabularResourceRequest'
       security:
       - cookieAuth: []
       - tokenAuth: []
@@ -2613,6 +2609,16 @@ components:
           nullable: true
       required:
       - id
+      - name
+    DMPRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+        data:
+          nullable: true
+      required:
       - name
     DataTableList:
       type: object
@@ -2889,6 +2895,43 @@ components:
       - type
       - url
       - uuid
+    DatasetRelationshipCreateRequest:
+      type: object
+      properties:
+        source:
+          type: string
+          minLength: 1
+        target:
+          type: string
+          minLength: 1
+        type:
+          $ref: '#/components/schemas/Type636Enum'
+      required:
+      - source
+      - target
+      - type
+    DatasetRequest:
+      type: object
+      properties:
+        id:
+          type: string
+          minLength: 1
+        title:
+          type: string
+          minLength: 1
+        created_at:
+          type: string
+          format: date-time
+        project_id:
+          type: string
+          minLength: 1
+        metadata: {}
+        version:
+          type: string
+          nullable: true
+      required:
+      - project_id
+      - title
     GisFeatureEnum:
       type: string
       enum:
@@ -2907,7 +2950,7 @@ components:
       - access
       - refresh
       - user
-    Login:
+    LoginRequest:
       type: object
       properties:
         username:
@@ -2920,6 +2963,7 @@ components:
             maxLength: 0
         password:
           type: string
+          minLength: 1
       required:
       - password
     MapResource:
@@ -2989,6 +3033,61 @@ components:
       - last_modified_at
       - uri
       - url
+    MapResourceRequest:
+      type: object
+      description: |-
+        Prevent editing `uri` for resources created via direct upload.
+
+        Such resources have both `storage` and `key` set server-side when the
+        upload is confirmed; their `uri` is derived from storage/key and must
+        not be overwritten by the client afterwards.
+      properties:
+        id:
+          type: string
+          minLength: 1
+        title:
+          type: string
+          description: A name that describes the resource
+        uri:
+          type: string
+          minLength: 1
+          title: URI of the resource
+        created_at:
+          type: string
+          format: date-time
+        dataset_id:
+          type: string
+          minLength: 1
+        role:
+          nullable: true
+          oneOf:
+          - $ref: '#/components/schemas/RoleEnum'
+          - $ref: '#/components/schemas/BlankEnum'
+          - $ref: '#/components/schemas/NullEnum'
+        access_type:
+          nullable: true
+          oneOf:
+          - $ref: '#/components/schemas/AccessTypeEnum'
+          - $ref: '#/components/schemas/BlankEnum'
+          - $ref: '#/components/schemas/NullEnum'
+        description:
+          type: string
+        metadata:
+          nullable: true
+          title: GDAL Metadata
+        user_metadata:
+          nullable: true
+          title: User provided metadata
+        is_metadata_manual:
+          type: boolean
+        last_sync:
+          nullable: true
+        map_type:
+          $ref: '#/components/schemas/MapTypeEnum'
+      required:
+      - dataset_id
+      - id
+      - uri
     MapTypeEnum:
       enum:
       - nina
@@ -3263,77 +3362,7 @@ components:
       - last_modified_at
       - uri
       - url
-    PasswordReset:
-      type: object
-      description: Serializer for requesting a password reset e-mail.
-      properties:
-        email:
-          type: string
-          format: email
-      required:
-      - email
-    PasswordResetConfirm:
-      type: object
-      description: Serializer for confirming a password reset attempt.
-      properties:
-        new_password1:
-          type: string
-          maxLength: 128
-        new_password2:
-          type: string
-          maxLength: 128
-        uid:
-          type: string
-        token:
-          type: string
-      required:
-      - new_password1
-      - new_password2
-      - token
-      - uid
-    PatchedDMP:
-      type: object
-      properties:
-        id:
-          type: integer
-          readOnly: true
-        name:
-          type: string
-        data:
-          nullable: true
-    PatchedDataset:
-      type: object
-      properties:
-        url:
-          type: string
-          format: uri
-          readOnly: true
-        id:
-          type: string
-        title:
-          type: string
-        name:
-          type: string
-          readOnly: true
-          pattern: ^[-a-zA-Z0-9_]+$
-        created_at:
-          type: string
-          format: date-time
-        last_modified_at:
-          type: string
-          format: date-time
-          readOnly: true
-        project:
-          type: string
-          format: uri
-          readOnly: true
-        project_id:
-          type: string
-        metadata: {}
-        version:
-          type: string
-          nullable: true
-    PatchedMapResource:
+    PartitionedResourceRequest:
       type: object
       description: |-
         Prevent editing `uri` for resources created via direct upload.
@@ -3342,31 +3371,135 @@ components:
         upload is confirmed; their `uri` is derived from storage/key and must
         not be overwritten by the client afterwards.
       properties:
-        url:
-          type: string
-          format: uri
-          readOnly: true
         id:
           type: string
+          minLength: 1
         title:
           type: string
           description: A name that describes the resource
         uri:
           type: string
+          minLength: 1
           title: URI of the resource
         created_at:
           type: string
           format: date-time
-        last_modified_at:
-          type: string
-          format: date-time
-          readOnly: true
         dataset_id:
           type: string
-        dataset:
+          minLength: 1
+        role:
+          nullable: true
+          oneOf:
+          - $ref: '#/components/schemas/RoleEnum'
+          - $ref: '#/components/schemas/BlankEnum'
+          - $ref: '#/components/schemas/NullEnum'
+        access_type:
+          nullable: true
+          oneOf:
+          - $ref: '#/components/schemas/AccessTypeEnum'
+          - $ref: '#/components/schemas/BlankEnum'
+          - $ref: '#/components/schemas/NullEnum'
+        description:
           type: string
-          format: uri
-          readOnly: true
+        metadata:
+          nullable: true
+          title: GDAL Metadata
+        user_metadata:
+          nullable: true
+          title: User provided metadata
+        is_metadata_manual:
+          type: boolean
+        last_sync:
+          nullable: true
+      required:
+      - dataset_id
+      - id
+      - uri
+    PasswordResetConfirmRequest:
+      type: object
+      description: Serializer for confirming a password reset attempt.
+      properties:
+        new_password1:
+          type: string
+          minLength: 1
+          maxLength: 128
+        new_password2:
+          type: string
+          minLength: 1
+          maxLength: 128
+        uid:
+          type: string
+          minLength: 1
+        token:
+          type: string
+          minLength: 1
+      required:
+      - new_password1
+      - new_password2
+      - token
+      - uid
+    PasswordResetRequest:
+      type: object
+      description: Serializer for requesting a password reset e-mail.
+      properties:
+        email:
+          type: string
+          format: email
+          minLength: 1
+      required:
+      - email
+    PatchedDMPRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+        data:
+          nullable: true
+    PatchedDatasetRequest:
+      type: object
+      properties:
+        id:
+          type: string
+          minLength: 1
+        title:
+          type: string
+          minLength: 1
+        created_at:
+          type: string
+          format: date-time
+        project_id:
+          type: string
+          minLength: 1
+        metadata: {}
+        version:
+          type: string
+          nullable: true
+    PatchedMapResourceRequest:
+      type: object
+      description: |-
+        Prevent editing `uri` for resources created via direct upload.
+
+        Such resources have both `storage` and `key` set server-side when the
+        upload is confirmed; their `uri` is derived from storage/key and must
+        not be overwritten by the client afterwards.
+      properties:
+        id:
+          type: string
+          minLength: 1
+        title:
+          type: string
+          description: A name that describes the resource
+        uri:
+          type: string
+          minLength: 1
+          title: URI of the resource
+        created_at:
+          type: string
+          format: date-time
+        dataset_id:
+          type: string
+          minLength: 1
         role:
           nullable: true
           oneOf:
@@ -3393,7 +3526,7 @@ components:
           nullable: true
         map_type:
           $ref: '#/components/schemas/MapTypeEnum'
-    PatchedPartitionedResource:
+    PatchedPartitionedResourceRequest:
       type: object
       description: |-
         Prevent editing `uri` for resources created via direct upload.
@@ -3402,31 +3535,22 @@ components:
         upload is confirmed; their `uri` is derived from storage/key and must
         not be overwritten by the client afterwards.
       properties:
-        url:
-          type: string
-          format: uri
-          readOnly: true
         id:
           type: string
+          minLength: 1
         title:
           type: string
           description: A name that describes the resource
         uri:
           type: string
+          minLength: 1
           title: URI of the resource
         created_at:
           type: string
           format: date-time
-        last_modified_at:
-          type: string
-          format: date-time
-          readOnly: true
         dataset_id:
           type: string
-        dataset:
-          type: string
-          format: uri
-          readOnly: true
+          minLength: 1
         role:
           nullable: true
           oneOf:
@@ -3451,7 +3575,207 @@ components:
           type: boolean
         last_sync:
           nullable: true
-    PatchedProject:
+    PatchedProjectRequest:
+      type: object
+      properties:
+        number:
+          type: string
+          minLength: 1
+        description:
+          type: string
+          nullable: true
+        start_date:
+          type: string
+          format: date-time
+        end_date:
+          type: string
+          format: date-time
+          nullable: true
+        status:
+          nullable: true
+          oneOf:
+          - $ref: '#/components/schemas/StatusEnum'
+          - $ref: '#/components/schemas/BlankEnum'
+          - $ref: '#/components/schemas/NullEnum'
+        category:
+          type: integer
+          nullable: true
+        section:
+          type: string
+          minLength: 1
+          nullable: true
+        customer:
+          type: string
+          nullable: true
+    PatchedRasterResourceRequest:
+      type: object
+      description: |-
+        Prevent editing `uri` for resources created via direct upload.
+
+        Such resources have both `storage` and `key` set server-side when the
+        upload is confirmed; their `uri` is derived from storage/key and must
+        not be overwritten by the client afterwards.
+      properties:
+        id:
+          type: string
+          minLength: 1
+        title:
+          type: string
+          description: A name that describes the resource
+        uri:
+          type: string
+          minLength: 1
+          title: URI of the resource
+        created_at:
+          type: string
+          format: date-time
+        dataset_id:
+          type: string
+          minLength: 1
+        role:
+          nullable: true
+          oneOf:
+          - $ref: '#/components/schemas/RoleEnum'
+          - $ref: '#/components/schemas/BlankEnum'
+          - $ref: '#/components/schemas/NullEnum'
+        access_type:
+          nullable: true
+          oneOf:
+          - $ref: '#/components/schemas/AccessTypeEnum'
+          - $ref: '#/components/schemas/BlankEnum'
+          - $ref: '#/components/schemas/NullEnum'
+        description:
+          type: string
+        metadata:
+          nullable: true
+          title: GDAL Metadata
+        user_metadata:
+          nullable: true
+          title: User provided metadata
+        is_metadata_manual:
+          type: boolean
+        last_sync:
+          nullable: true
+        titiler:
+          title: Titiler configuration
+    PatchedResourceRequest:
+      type: object
+      description: |-
+        Prevent editing `uri` for resources created via direct upload.
+
+        Such resources have both `storage` and `key` set server-side when the
+        upload is confirmed; their `uri` is derived from storage/key and must
+        not be overwritten by the client afterwards.
+      properties:
+        id:
+          type: string
+          minLength: 1
+        title:
+          type: string
+          description: A name that describes the resource
+        uri:
+          type: string
+          minLength: 1
+          title: URI of the resource
+        created_at:
+          type: string
+          format: date-time
+        dataset_id:
+          type: string
+          minLength: 1
+        role:
+          nullable: true
+          oneOf:
+          - $ref: '#/components/schemas/RoleEnum'
+          - $ref: '#/components/schemas/BlankEnum'
+          - $ref: '#/components/schemas/NullEnum'
+        access_type:
+          nullable: true
+          oneOf:
+          - $ref: '#/components/schemas/AccessTypeEnum'
+          - $ref: '#/components/schemas/BlankEnum'
+          - $ref: '#/components/schemas/NullEnum'
+        description:
+          type: string
+        metadata:
+          nullable: true
+          title: GDAL Metadata
+        user_metadata:
+          nullable: true
+          title: User provided metadata
+        is_metadata_manual:
+          type: boolean
+        last_sync:
+          nullable: true
+    PatchedTabularResourceRequest:
+      type: object
+      description: |-
+        Prevent editing `uri` for resources created via direct upload.
+
+        Such resources have both `storage` and `key` set server-side when the
+        upload is confirmed; their `uri` is derived from storage/key and must
+        not be overwritten by the client afterwards.
+      properties:
+        id:
+          type: string
+          minLength: 1
+        title:
+          type: string
+          description: A name that describes the resource
+        uri:
+          type: string
+          minLength: 1
+          title: URI of the resource
+        created_at:
+          type: string
+          format: date-time
+        dataset_id:
+          type: string
+          minLength: 1
+        role:
+          nullable: true
+          oneOf:
+          - $ref: '#/components/schemas/RoleEnum'
+          - $ref: '#/components/schemas/BlankEnum'
+          - $ref: '#/components/schemas/NullEnum'
+        access_type:
+          nullable: true
+          oneOf:
+          - $ref: '#/components/schemas/AccessTypeEnum'
+          - $ref: '#/components/schemas/BlankEnum'
+          - $ref: '#/components/schemas/NullEnum'
+        description:
+          type: string
+        metadata:
+          nullable: true
+          title: GDAL Metadata
+        user_metadata:
+          nullable: true
+          title: User provided metadata
+        is_metadata_manual:
+          type: boolean
+        last_sync:
+          nullable: true
+    PatchedUserDetailsRequest:
+      type: object
+      description: User model w/o password
+      properties:
+        username:
+          type: string
+          minLength: 1
+          description: Required. 150 characters or fewer. Letters, digits and @/./+/-/_
+            only.
+          pattern: ^[\w.@+-]+$
+          maxLength: 150
+        first_name:
+          type: string
+          minLength: 1
+          maxLength: 200
+        last_name:
+          type: string
+          minLength: 1
+          maxLength: 200
+    Project:
       type: object
       properties:
         number:
@@ -3481,213 +3805,15 @@ components:
         customer:
           type: string
           nullable: true
-    PatchedRasterResource:
-      type: object
-      description: |-
-        Prevent editing `uri` for resources created via direct upload.
-
-        Such resources have both `storage` and `key` set server-side when the
-        upload is confirmed; their `uri` is derived from storage/key and must
-        not be overwritten by the client afterwards.
-      properties:
-        url:
-          type: string
-          format: uri
-          readOnly: true
-        id:
-          type: string
-        title:
-          type: string
-          description: A name that describes the resource
-        uri:
-          type: string
-          title: URI of the resource
-        created_at:
-          type: string
-          format: date-time
-        last_modified_at:
-          type: string
-          format: date-time
-          readOnly: true
-        dataset_id:
-          type: string
-        dataset:
-          type: string
-          format: uri
-          readOnly: true
-        role:
-          nullable: true
-          oneOf:
-          - $ref: '#/components/schemas/RoleEnum'
-          - $ref: '#/components/schemas/BlankEnum'
-          - $ref: '#/components/schemas/NullEnum'
-        access_type:
-          nullable: true
-          oneOf:
-          - $ref: '#/components/schemas/AccessTypeEnum'
-          - $ref: '#/components/schemas/BlankEnum'
-          - $ref: '#/components/schemas/NullEnum'
-        description:
-          type: string
-        metadata:
-          nullable: true
-          title: GDAL Metadata
-        user_metadata:
-          nullable: true
-          title: User provided metadata
-        is_metadata_manual:
-          type: boolean
-        last_sync:
-          nullable: true
-        titiler:
-          title: Titiler configuration
-    PatchedResource:
-      type: object
-      description: |-
-        Prevent editing `uri` for resources created via direct upload.
-
-        Such resources have both `storage` and `key` set server-side when the
-        upload is confirmed; their `uri` is derived from storage/key and must
-        not be overwritten by the client afterwards.
-      properties:
-        url:
-          type: string
-          format: uri
-          readOnly: true
-        id:
-          type: string
-        title:
-          type: string
-          description: A name that describes the resource
-        uri:
-          type: string
-          title: URI of the resource
-        created_at:
-          type: string
-          format: date-time
-        last_modified_at:
-          type: string
-          format: date-time
-          readOnly: true
-        dataset_id:
-          type: string
-        dataset:
-          type: string
-          format: uri
-          readOnly: true
-        role:
-          nullable: true
-          oneOf:
-          - $ref: '#/components/schemas/RoleEnum'
-          - $ref: '#/components/schemas/BlankEnum'
-          - $ref: '#/components/schemas/NullEnum'
-        access_type:
-          nullable: true
-          oneOf:
-          - $ref: '#/components/schemas/AccessTypeEnum'
-          - $ref: '#/components/schemas/BlankEnum'
-          - $ref: '#/components/schemas/NullEnum'
-        description:
-          type: string
-        metadata:
-          nullable: true
-          title: GDAL Metadata
-        user_metadata:
-          nullable: true
-          title: User provided metadata
-        is_metadata_manual:
-          type: boolean
-        last_sync:
-          nullable: true
-    PatchedTabularResource:
-      type: object
-      description: |-
-        Prevent editing `uri` for resources created via direct upload.
-
-        Such resources have both `storage` and `key` set server-side when the
-        upload is confirmed; their `uri` is derived from storage/key and must
-        not be overwritten by the client afterwards.
-      properties:
-        url:
-          type: string
-          format: uri
-          readOnly: true
-        id:
-          type: string
-        title:
-          type: string
-          description: A name that describes the resource
-        uri:
-          type: string
-          title: URI of the resource
-        created_at:
-          type: string
-          format: date-time
-        last_modified_at:
-          type: string
-          format: date-time
-          readOnly: true
-        dataset_id:
-          type: string
-        dataset:
-          type: string
-          format: uri
-          readOnly: true
-        role:
-          nullable: true
-          oneOf:
-          - $ref: '#/components/schemas/RoleEnum'
-          - $ref: '#/components/schemas/BlankEnum'
-          - $ref: '#/components/schemas/NullEnum'
-        access_type:
-          nullable: true
-          oneOf:
-          - $ref: '#/components/schemas/AccessTypeEnum'
-          - $ref: '#/components/schemas/BlankEnum'
-          - $ref: '#/components/schemas/NullEnum'
-        description:
-          type: string
-        metadata:
-          nullable: true
-          title: GDAL Metadata
-        user_metadata:
-          nullable: true
-          title: User provided metadata
-        is_metadata_manual:
-          type: boolean
-        last_sync:
-          nullable: true
-    PatchedUserDetails:
-      type: object
-      description: User model w/o password
-      properties:
-        pk:
-          type: integer
-          readOnly: true
-          title: ID
-        username:
-          type: string
-          description: Required. 150 characters or fewer. Letters, digits and @/./+/-/_
-            only.
-          pattern: ^[\w.@+-]+$
-          maxLength: 150
-        email:
-          type: string
-          format: email
-          readOnly: true
-          nullable: true
-          title: Email address
-        first_name:
-          type: string
-          maxLength: 200
-        last_name:
-          type: string
-          maxLength: 200
-    Project:
+      required:
+      - number
+      - start_date
+    ProjectRequest:
       type: object
       properties:
         number:
           type: string
+          minLength: 1
         description:
           type: string
           nullable: true
@@ -3709,6 +3835,7 @@ components:
           nullable: true
         section:
           type: string
+          minLength: 1
           nullable: true
         customer:
           type: string
@@ -3783,6 +3910,61 @@ components:
       - last_modified_at
       - uri
       - url
+    RasterResourceRequest:
+      type: object
+      description: |-
+        Prevent editing `uri` for resources created via direct upload.
+
+        Such resources have both `storage` and `key` set server-side when the
+        upload is confirmed; their `uri` is derived from storage/key and must
+        not be overwritten by the client afterwards.
+      properties:
+        id:
+          type: string
+          minLength: 1
+        title:
+          type: string
+          description: A name that describes the resource
+        uri:
+          type: string
+          minLength: 1
+          title: URI of the resource
+        created_at:
+          type: string
+          format: date-time
+        dataset_id:
+          type: string
+          minLength: 1
+        role:
+          nullable: true
+          oneOf:
+          - $ref: '#/components/schemas/RoleEnum'
+          - $ref: '#/components/schemas/BlankEnum'
+          - $ref: '#/components/schemas/NullEnum'
+        access_type:
+          nullable: true
+          oneOf:
+          - $ref: '#/components/schemas/AccessTypeEnum'
+          - $ref: '#/components/schemas/BlankEnum'
+          - $ref: '#/components/schemas/NullEnum'
+        description:
+          type: string
+        metadata:
+          nullable: true
+          title: GDAL Metadata
+        user_metadata:
+          nullable: true
+          title: User provided metadata
+        is_metadata_manual:
+          type: boolean
+        last_sync:
+          nullable: true
+        titiler:
+          title: Titiler configuration
+      required:
+      - dataset_id
+      - id
+      - uri
     Resource:
       type: object
       description: |-
@@ -4006,6 +4188,59 @@ components:
       - last_modified_at
       - uri
       - url
+    ResourceRequest:
+      type: object
+      description: |-
+        Prevent editing `uri` for resources created via direct upload.
+
+        Such resources have both `storage` and `key` set server-side when the
+        upload is confirmed; their `uri` is derived from storage/key and must
+        not be overwritten by the client afterwards.
+      properties:
+        id:
+          type: string
+          minLength: 1
+        title:
+          type: string
+          description: A name that describes the resource
+        uri:
+          type: string
+          minLength: 1
+          title: URI of the resource
+        created_at:
+          type: string
+          format: date-time
+        dataset_id:
+          type: string
+          minLength: 1
+        role:
+          nullable: true
+          oneOf:
+          - $ref: '#/components/schemas/RoleEnum'
+          - $ref: '#/components/schemas/BlankEnum'
+          - $ref: '#/components/schemas/NullEnum'
+        access_type:
+          nullable: true
+          oneOf:
+          - $ref: '#/components/schemas/AccessTypeEnum'
+          - $ref: '#/components/schemas/BlankEnum'
+          - $ref: '#/components/schemas/NullEnum'
+        description:
+          type: string
+        metadata:
+          nullable: true
+          title: GDAL Metadata
+        user_metadata:
+          nullable: true
+          title: User provided metadata
+        is_metadata_manual:
+          type: boolean
+        last_sync:
+          nullable: true
+      required:
+      - dataset_id
+      - id
+      - uri
     RestAuthDetail:
       type: object
       properties:
@@ -4105,24 +4340,83 @@ components:
       - last_modified_at
       - uri
       - url
+    TabularResourceRequest:
+      type: object
+      description: |-
+        Prevent editing `uri` for resources created via direct upload.
+
+        Such resources have both `storage` and `key` set server-side when the
+        upload is confirmed; their `uri` is derived from storage/key and must
+        not be overwritten by the client afterwards.
+      properties:
+        id:
+          type: string
+          minLength: 1
+        title:
+          type: string
+          description: A name that describes the resource
+        uri:
+          type: string
+          minLength: 1
+          title: URI of the resource
+        created_at:
+          type: string
+          format: date-time
+        dataset_id:
+          type: string
+          minLength: 1
+        role:
+          nullable: true
+          oneOf:
+          - $ref: '#/components/schemas/RoleEnum'
+          - $ref: '#/components/schemas/BlankEnum'
+          - $ref: '#/components/schemas/NullEnum'
+        access_type:
+          nullable: true
+          oneOf:
+          - $ref: '#/components/schemas/AccessTypeEnum'
+          - $ref: '#/components/schemas/BlankEnum'
+          - $ref: '#/components/schemas/NullEnum'
+        description:
+          type: string
+        metadata:
+          nullable: true
+          title: GDAL Metadata
+        user_metadata:
+          nullable: true
+          title: User provided metadata
+        is_metadata_manual:
+          type: boolean
+        last_sync:
+          nullable: true
+      required:
+      - dataset_id
+      - id
+      - uri
     TokenRefresh:
       type: object
       properties:
         access:
           type: string
           readOnly: true
+      required:
+      - access
+    TokenRefreshRequest:
+      type: object
+      properties:
         refresh:
           type: string
           writeOnly: true
+          minLength: 1
       required:
-      - access
       - refresh
-    TokenVerify:
+    TokenVerifyRequest:
       type: object
       properties:
         token:
           type: string
           writeOnly: true
+          minLength: 1
       required:
       - token
     Type636Enum:
@@ -4228,6 +4522,29 @@ components:
       - first_name
       - last_name
       - pk
+      - username
+    UserDetailsRequest:
+      type: object
+      description: User model w/o password
+      properties:
+        username:
+          type: string
+          minLength: 1
+          description: Required. 150 characters or fewer. Letters, digits and @/./+/-/_
+            only.
+          pattern: ^[\w.@+-]+$
+          maxLength: 150
+        first_name:
+          type: string
+          minLength: 1
+          maxLength: 200
+        last_name:
+          type: string
+          minLength: 1
+          maxLength: 200
+      required:
+      - first_name
+      - last_name
       - username
   securitySchemes:
     cookieAuth:
