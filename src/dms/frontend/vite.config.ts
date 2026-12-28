@@ -9,6 +9,9 @@ export default defineConfig({
   optimizeDeps: {
     exclude: ['parquet-wasm'],
   },
+  worker: {
+    format: 'es',
+  },
   // NOTE: same as STATIC_URL
   base: '/static/frontend/',
   build: {

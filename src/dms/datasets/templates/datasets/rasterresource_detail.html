@@ -12,7 +12,7 @@
             data-preview-type="{{ object.metadata.driverShortName }}"
             data-resource-id="{{ object.id }}"
             data-resource-title="{{ object.title }}"
-            data-resource-uri="{{ object.preview_tilejson_url }}"
+            data-resource-uri="{{ object.uri }}"
         ></div>
         {{ object.metadata|json_script:"resource-preview-metadata" }}
     </c-accordion.content>
