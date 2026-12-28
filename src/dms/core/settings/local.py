@@ -91,3 +91,6 @@ INSTALLED_APPS += ["django_migration_linter"]
 
 
 DJANGO_VITE["default"]["dev_mode"] = True  # noqa: F405
+# Keep dev assets on Django's origin so browser workers stay same-origin.
+DJANGO_VITE["default"]["dev_server_host"] = "localhost"  # noqa: F405
+DJANGO_VITE["default"]["dev_server_port"] = 8000  # noqa: F405

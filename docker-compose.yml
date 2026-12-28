@@ -188,6 +188,12 @@ services:
     volumes:
       - ./src/dms/frontend/src:/app/src
       - ./src/dms/frontend/vite.config.ts:/app/vite.config.ts
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.frontend.rule=PathPrefix(`/static/frontend/`)"
+      - "traefik.http.routers.frontend.entrypoints=web"
+      - "traefik.http.routers.frontend.priority=10"
+      - "traefik.http.services.frontend.loadbalancer.server.port=5173"
 
   traefik:
     image: traefik:v3.6.1
