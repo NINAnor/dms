@@ -24,6 +24,26 @@ from dms.projects.models import Project, ProjectStorage
 User = get_user_model()
 
 
+@pytest.mark.parametrize(
+    ("metadata", "expected"),
+    [
+        (None, False),
+        ({"layers": [{"name": "table"}]}, False),
+        ({"layers": [{"name": "roads", "geometryFields": [{"name": "geom"}]}]}, True),
+    ],
+)
+def test_tabular_resource_has_vector_geometry(metadata, expected):
+    resource = TabularResource(metadata=metadata)
+
+    assert resource.has_vector_geometry is expected
+
+
+def test_tabular_resource_csv_can_have_vector_preview():
+    resource = TabularResource(metadata={"driverShortName": "CSV"})
+
+    assert resource.has_vector_preview
+
+
 @pytest.fixture
 def user():
     """Create a test user."""

@@ -664,6 +664,19 @@ class TabularResource(Resource):
     def type(self):
         return "tabular"
 
+    @property
+    def has_vector_geometry(self):
+        layers = (self.metadata or {}).get("layers")
+        return isinstance(layers, list) and any(
+            isinstance(layer, dict) and bool(layer.get("geometryFields"))
+            for layer in layers
+        )
+
+    @property
+    def has_vector_preview(self):
+        metadata = self.metadata or {}
+        return self.has_vector_geometry or metadata.get("driverShortName") == "CSV"
+
     def infer_metadata(self, deferred=True):
         """
         Infer the metadata of the resuurce using GDAL.

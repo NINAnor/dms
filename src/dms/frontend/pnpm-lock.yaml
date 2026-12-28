@@ -109,6 +109,9 @@ importers:
       maplibre-gl-raster:
         specifier: ^0.16.0
         version: 0.16.0(99e312fb13f78099443a8802610135f2)
+      maplibre-gl-vector:
+        specifier: ^0.12.0
+        version: 0.12.0(maplibre-gl@5.24.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       parquet-wasm:
         specifier: ^0.7.2
         version: 0.7.2
@@ -2331,6 +2334,18 @@ packages:
     peerDependenciesMeta:
       cog-tiler-wasm:
         optional: true
+      react:
+        optional: true
+      react-dom:
+        optional: true
+
+  maplibre-gl-vector@0.12.0:
+    resolution: {integrity: sha512-syedN09yXJrcmiLhzcc+JeHcGcwpRny7POFqHTDMdDF+5Utm24ItRLTbMJmF4tSAubPcZAFa63G9THjL+Y+w1Q==}
+    peerDependencies:
+      maplibre-gl: '>=3.0.0'
+      react: '>=18.0.0'
+      react-dom: '>=18.0.0'
+    peerDependenciesMeta:
       react:
         optional: true
       react-dom:
@@ -5112,6 +5127,14 @@ snapshots:
     transitivePeerDependencies:
       - '@developmentseed/morecantile'
       - geotiff
+
+  maplibre-gl-vector@0.12.0(maplibre-gl@5.24.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0):
+    dependencies:
+      fflate: 0.8.3
+      maplibre-gl: 5.24.0
+    optionalDependencies:
+      react: 19.3.0
+      react-dom: 19.3.0(react@19.3.0)
 
   maplibre-gl@5.24.0:
     dependencies:

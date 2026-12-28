@@ -2,8 +2,8 @@ import { lazy, Suspense } from 'react';
 
 import type { PreviewKind, PreviewResource } from './types';
 
-const GeoJsonResourcePreview = lazy(() => import('./GeoJsonResourcePreview'));
 const RasterPreview = lazy(() => import('./RasterPreview'));
+const VectorPreview = lazy(() => import('./VectorPreview'));
 const PMTilesPreview = lazy(() => import('./PMTilesPreview'));
 const GeoParquetPreview = lazy(() => import('./GeoParquetPreview'));
 const TabularPreview = lazy(() => import('./TabularPreview'));
@@ -15,15 +15,12 @@ interface AppProps {
 }
 
 export default function App({ resource, kind, driver }: AppProps) {
+  const hasVectorGeometry = resource.metadata.layers?.some(
+    layer => (layer.geometryFields?.length ?? 0) > 0,
+  );
+
   switch (kind) {
     case 'tabular':
-      if (driver.toUpperCase() === 'GEOJSON') {
-        return (
-          <Suspense fallback={<p role="status">Loading GeoJSON preview…</p>}>
-            <GeoJsonResourcePreview resource={resource} />
-          </Suspense>
-        );
-      }
       if (driver.toUpperCase() === 'PMTILES') {
         return (
           <Suspense fallback={<p role="status">Loading map preview…</p>}>
@@ -31,13 +28,21 @@ export default function App({ resource, kind, driver }: AppProps) {
           </Suspense>
         );
       }
-      if (
-        driver.toUpperCase() === 'PARQUET' &&
-        resource.metadata.layers?.some(layer => layer.geometryFields?.length)
-      ) {
+      if (driver.toUpperCase() === 'PARQUET' && hasVectorGeometry) {
         return (
           <Suspense fallback={<p role="status">Loading GeoParquet preview…</p>}>
             <GeoParquetPreview resource={resource} />
+          </Suspense>
+        );
+      }
+      if (
+        driver.toUpperCase() === 'GEOJSON' ||
+        driver.toUpperCase() === 'CSV' ||
+        hasVectorGeometry
+      ) {
+        return (
+          <Suspense fallback={<p role="status">Loading vector preview…</p>}>
+            <VectorPreview resource={resource} />
           </Suspense>
         );
       }
